@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CismaFree – Software made for the way your business works</title>
-<meta name="description" content="CismaFree is a small software studio. We make focused software for small businesses, one industry at a time, and set it up for you.">
+<title>CismaFree – Solutions made for the way your business works</title>
+<meta name="description" content="CismaFree is a small software studio. We build focused solutions for small businesses, one industry at a time, and set it up for you.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Product fonts (Oswald, Work Sans for LineUp) load here too. Add a new product's font to this link. -->
@@ -48,7 +48,8 @@
   }
   a { color: inherit; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding-left: max(1.5rem, env(safe-area-inset-left, 0px)); padding-right: max(1.5rem, env(safe-area-inset-right, 0px)); }
+  @media (min-width: 1200px) { .wrap { padding-left: 3rem; padding-right: 3rem; } }
   h1, h2, h3 { font-family: "Newsreader", Georgia, "Times New Roman", serif; font-weight: 400; color: var(--ink); }
   .label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
@@ -75,7 +76,7 @@
 
   /* Hero */
   .hero { padding: 4.5rem 0 4.5rem; }
-  .hero h1 { margin-top: 1.4rem; font-size: clamp(2.8rem, 7.4vw, 6.4rem); line-height: 0.98; letter-spacing: -0.03em; max-width: 13ch; }
+  .hero h1 { margin-top: 1.4rem; font-size: clamp(2.8rem, 7.4vw, 6.8rem); line-height: 0.98; letter-spacing: -0.03em; max-width: 14ch; }
   .hero h1 em { font-style: italic; color: var(--accent); }
   .hero-foot { margin-top: 3rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: end; }
   .lead { font-size: 1.2rem; max-width: 40ch; }
@@ -96,9 +97,9 @@
 
   /* Sections */
   section { padding: 0 0 5rem; }
-  .sec { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem 3rem; border-top: 1px solid var(--ink); padding-top: 1.4rem; }
+  .sec { display: grid; grid-template-columns: 150px 1fr; gap: 1.5rem 2.5rem; border-top: 1px solid var(--ink); padding-top: 1.4rem; }
   .sec > .label { padding-top: 0.6rem; }
-  .sec h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 20ch; }
+  .sec h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 24ch; }
   .sub { margin-top: 0.8rem; color: var(--muted); font-size: 1.1rem; max-width: 50ch; }
 
   /* Product catalogue: every row is built from the PRODUCTS list in the script */
@@ -208,10 +209,10 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <span class="label" data-i18n="eyebrow">A software studio for small businesses</span>
-      <h1 id="hero-title" data-i18n="h1">Every business is different. Your software should be <em>too.</em></h1>
+      <h1 id="hero-title" data-i18n="h1">Every business is different. Your solution should be <em>too.</em></h1>
       <div class="hero-foot">
         <div>
-          <p class="lead" data-i18n="lead">We make focused software for small businesses, one industry at a time, and set it up for you. Less admin, fewer worries, more time for the work you love.</p>
+          <p class="lead" data-i18n="lead">We build focused solutions for small businesses, one industry at a time, and set them up for you. Less admin, fewer worries, more time for the work you love.</p>
           <div class="actions">
             <a class="btn" href="#contact" data-i18n="btn_chat">Book a free check-up</a>
             <a class="tlink" href="#products" data-i18n="btn_prod">See our products</a>
@@ -323,7 +324,7 @@
     <div class="foot">
       <div>
         <a class="logo" href="#top" style="font-size:1.35rem">Cisma<b>Free</b></a>
-        <p data-i18n="foot_p">Software made for the way your business works.</p>
+        <p data-i18n="foot_p">Solutions made for the way your business works.</p>
       </div>
       <div>
         <h3 data-i18n="foot_products">Products</h3>
@@ -363,11 +364,11 @@ const PRODUCTS = [
 
 const T = {
   pt: {
-    title: "CismaFree – Software feito para o jeito que o seu negócio funciona",
+    title: "CismaFree – Soluções feitas para o jeito que o seu negócio funciona",
     nav_prod: "Produtos", nav_how: "Como funciona", nav_cta: "Diagnóstico grátis",
     eyebrow: "Um estúdio de software para pequenas empresas",
-    h1: "Cada negócio é diferente. O seu software também deveria <em>ser.</em>",
-    lead: "Criamos software sob medida para pequenas empresas, um setor de cada vez, e configuramos tudo para você. Menos papelada, menos preocupação, mais tempo para o que você ama fazer.",
+    h1: "Cada negócio é diferente. A sua solução também deveria <em>ser.</em>",
+    lead: "Criamos soluções sob medida para pequenas empresas, um setor de cada vez, e configuramos tudo para você. Menos papelada, menos preocupação, mais tempo para o que você ama fazer.",
     btn_chat: "Agende um diagnóstico grátis", btn_prod: "Veja nossos produtos",
     hp0: "Deixe isso para trás", hp1: "Lista de presença em papel", hp2: "Clientes sumindo sem aviso", hp3: "Cobrar pagamentos", hp4: "Caos nos grupos",
     prod_eye: "Produtos", prod_h: "Um estúdio. Um produto para cada tipo de negócio.",
@@ -386,7 +387,7 @@ const T = {
     f_name: "Seu nome", f_business: "Nome do negócio", f_email: "E-mail", f_phone: "Telefone", f_optional: "(opcional)",
     f_message: "O que mais consome o seu tempo?", f_send: "Enviar mensagem",
     f_privacy: 'Usamos os seus dados só para responder a você. Veja o nosso <a href="privacy.html">aviso de privacidade</a>.', foot_privacy: "Privacidade",
-    foot_p: "Software feito para o jeito que o seu negócio funciona.", foot_products: "Produtos", foot_contact: "Contato",
+    foot_p: "Soluções feitas para o jeito que o seu negócio funciona.", foot_products: "Produtos", foot_contact: "Contato",
     msg_sending: "Enviando...", msg_ok: "Obrigado! Recebemos a sua mensagem e vamos responder em breve.",
     msg_err: "A mensagem não foi enviada. Escreva para cismafree@gmail.com.", msg_missing: "Preencha o seu nome, e-mail e mensagem."
   }
