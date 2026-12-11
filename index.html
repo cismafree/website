@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CismaFree – Find the gaps, fix them, see results fast</title>
-<meta name="description" content="CismaFree helps small businesses find where time and money are lost, fixes it with a solution built for their industry, and gets them seeing results in days.">
+<title>CismaFree – Smoother operations for small businesses</title>
+<meta name="description" content="CismaFree starts by understanding how a small business runs and where time and money slip away, then recommends the right fix and helps put it in place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Product fonts (Oswald, Work Sans for LineUp) load here too. Add a new product's font to this link. -->
@@ -76,7 +76,7 @@
 
   /* Hero */
   .hero { padding: 4.5rem 0 4.5rem; }
-  .hero h1 { margin-top: 1.4rem; font-size: clamp(2.8rem, 7.4vw, 6.8rem); line-height: 0.98; letter-spacing: -0.03em; max-width: 14ch; }
+  .hero h1 { margin-top: 1.4rem; font-size: clamp(2.8rem, 7.4vw, 6.8rem); line-height: 0.98; letter-spacing: -0.03em; max-width: 16ch; }
   .hero h1 em { font-style: italic; color: var(--accent); }
   .hero-foot { margin-top: 3rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: end; }
   .lead { font-size: 1.2rem; max-width: 40ch; }
@@ -174,6 +174,21 @@
   .fine { font-size: 0.9rem; color: var(--muted); }
   .fine a { color: var(--accent); }
 
+  /* About: founder */
+  .about { margin-top: 2.2rem; padding-top: 2rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 1.5rem 2rem; align-items: start; }
+  .mono { width: 88px; height: 88px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font: italic 500 2rem/1 "Newsreader", Georgia, serif; }
+  .about h3 { font-size: 1.8rem; line-height: 1.1; }
+  .about .role { margin-top: 0.3rem; color: var(--muted); font-weight: 500; }
+  .about .bio { margin-top: 1rem; max-width: 52ch; }
+  .about .tlink { display: inline-block; margin-top: 1.2rem; min-height: 44px; color: var(--accent); }
+  .facts { list-style: none; padding: 0; margin-top: 1.6rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; max-width: 46rem; }
+  .facts li { border-top: 1px solid var(--line); padding-top: 0.7rem; color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
+  .facts b { display: block; font: 400 2.2rem/1 "Newsreader", Georgia, serif; color: var(--accent); margin-bottom: 0.35rem; }
+  .path { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; align-items: center; font-size: 0.95rem; color: var(--muted); }
+  .path span + span::before { content: "→"; margin-right: 0.6rem; color: var(--line); }
+  .path span:last-child { color: var(--ink); font-weight: 600; }
+  @media (max-width: 720px) { .about { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; } }
+
   @media (max-width: 960px) {
     .mast nav { display: none; }
     .lang { margin-left: auto; }
@@ -195,13 +210,11 @@
   <div class="wrap">
     <a class="logo" href="#top" aria-label="CismaFree home">Cisma<b>Free</b></a>
     <nav aria-label="Main">
-      <a href="#products" data-i18n="nav_prod">Products</a>
       <a href="#how" data-i18n="nav_how">How it works</a>
+      <a href="#about">About</a>
+      <a href="#products">Other products</a>
       <a href="#contact" data-i18n="nav_cta">Free check-up</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="pt" aria-pressed="false">PT</button>
-    </div>
   </div>
 </header>
 
@@ -209,13 +222,13 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <span class="label" data-i18n="eyebrow">Smoother operations for small businesses</span>
-      <h1 id="hero-title" data-i18n="h1">Every business is different. Your solution should be <em>too.</em></h1>
+      <h1 id="hero-title" data-i18n="h1">Running a small business is hard enough. Let’s make it <em>easier.</em></h1>
       <div class="hero-foot">
         <div>
-          <p class="lead" data-i18n="lead">We find where your business loses time and money, fix it with a solution built for your industry, and have you seeing results in days, not months.</p>
+          <p class="lead" data-i18n="lead">We start by understanding how your business runs and where time and money slip away. Then we recommend what will help most and put it in place with you, so you see results in days, not months.</p>
           <div class="actions">
             <a class="btn" href="#contact" data-i18n="btn_chat">Book a free check-up</a>
-            <a class="tlink" href="#products" data-i18n="btn_prod">See our products</a>
+            <a class="tlink" href="#how">See how it works</a>
           </div>
         </div>
         <div class="struck">
@@ -231,19 +244,6 @@
     </div>
   </section>
 
-  <section id="products" aria-labelledby="prod-title">
-    <div class="wrap">
-      <div class="sec">
-        <span class="label" data-i18n="prod_eye">Products</span>
-        <div>
-          <h2 id="prod-title" data-i18n="prod_h">Built to fix the everyday gaps.</h2>
-          <p class="sub" data-i18n="prod_sub">Each product tackles one gap, with its own name and look. Here’s what’s live today.</p>
-          <ul class="cat" id="catalogue"></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="how" aria-labelledby="how-title">
     <div class="wrap">
       <div class="sec">
@@ -251,8 +251,8 @@
         <div>
           <h2 id="how-title" data-i18n="how_h">From first chat to results in days.</h2>
           <ol class="steps">
-            <li><h3 data-i18n="st1t">We find the gaps</h3><p data-i18n="st1p">A free check-up shows where hours and money slip away.</p></li>
-            <li><h3 data-i18n="st2t">We fix them</h3><p data-i18n="st2p">A focused solution for your industry, set up and ready in days.</p></li>
+            <li><h3 data-i18n="st1t">We listen first</h3><p data-i18n="st1p">A free check-up to understand how you work and where hours and money slip away.</p></li>
+            <li><h3 data-i18n="st2t">We recommend the right fix</h3><p data-i18n="st2p">Clear, honest advice on what will help most, then we set it up with you.</p></li>
             <li><h3 data-i18n="st3t">You see the difference</h3><p data-i18n="st3p">Less admin from the first week, with a real person a message away.</p></li>
           </ol>
         </div>
@@ -260,13 +260,40 @@
     </div>
   </section>
 
-  <section aria-labelledby="name-title">
+  <section id="about" aria-labelledby="about-title">
     <div class="wrap">
       <div class="sec">
-        <span class="label" id="name-title" data-i18n="ab_eye">The name</span>
+        <span class="label">About</span>
         <div>
-          <p class="pull" data-i18n="ab_pull">“Cisma” is Portuguese for a nagging worry. <b>CismaFree</b> means free of it.</p>
-          <p class="sub" data-i18n="ab_sub">Built on 7 years of helping businesses get value from new software fast, and more than 10 in customer service.</p>
+          <p class="pull" id="about-title">“Cisma” is Portuguese for a nagging worry. <b>CismaFree</b> means free of it.</p>
+          <div class="about">
+            <span class="mono" aria-hidden="true">WC</span>
+            <div>
+              <h3>Wictor L. Clemente</h3>
+              <p class="role">Founder · Milton Keynes</p>
+              <p class="bio">For more than seven years I’ve helped businesses get up and running on new software, kept their customers happy enough to stay, and turned that into steady, growing income. CismaFree brings that to small businesses: I listen first, recommend what will actually help, set it up with you, and stay a message away.</p>
+              <ul class="facts">
+                <li><b>7+ yrs</b>getting businesses started on new software and keeping customers coming back</li>
+                <li><b>10+ yrs</b>looking after customers</li>
+                <li><b>3</b>languages: English, Portuguese, Italian</li>
+              </ul>
+              <p class="path" aria-label="Career path"><span>IT support</span><span>Software testing</span><span>Customer success</span><span>Founder, CismaFree</span></p>
+              <a class="tlink" href="https://www.linkedin.com/in/wictorclemente/" target="_blank" rel="noopener">Connect on LinkedIn →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" aria-labelledby="prod-title">
+    <div class="wrap">
+      <div class="sec">
+        <span class="label">Other products</span>
+        <div>
+          <h2 id="prod-title">Software we’ve built along the way.</h2>
+          <p class="sub">When we see the same gap come up again and again, we build a tool for it. Each one has its own name and look. Here’s what’s live today.</p>
+          <ul class="cat" id="catalogue"></ul>
         </div>
       </div>
     </div>
@@ -327,7 +354,7 @@
         <p data-i18n="foot_p">Find the gaps. Fix them. See results fast.</p>
       </div>
       <div>
-        <h3 data-i18n="foot_products">Products</h3>
+        <h3>Other products</h3>
         <ul id="foot-products"></ul>
       </div>
       <div>
@@ -335,6 +362,7 @@
         <ul>
           <li><a href="#contact" data-i18n="nav_cta">Free check-up</a></li>
           <li><a href="mailto:cismafree@gmail.com">cismafree@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/wictorclemente/" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><address class="addr">121 High Street, Rushden, NN10 0NZ</address></li>
         </ul>
       </div>
@@ -365,7 +393,7 @@ const PRODUCTS = [
 
 const T = {
   pt: {
-    title: "CismaFree – Encontre os gargalos, resolva, veja resultados",
+    title: "CismaFree – Soluções feitas para o jeito que o seu negócio funciona",
     nav_prod: "Produtos", nav_how: "Como funciona", nav_cta: "Diagnóstico grátis",
     eyebrow: "Operações mais simples para pequenas empresas",
     h1: "Cada negócio é diferente. A sua solução também deveria <em>ser.</em>",
@@ -437,14 +465,11 @@ function setLang(lang) {
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
-let start = "";
-try { start = localStorage.getItem("cf-lang") || ""; } catch (e) {}
-if (!start) {
-  const b = (navigator.language || "en").slice(0, 2).toLowerCase();
-  start = T[b] ? b : "en";
-}
+// Portuguese is switched off for now: the site always shows English.
+// The PT copy above is kept so it can come back later (restore the EN/PT buttons
+// in the header and the start-language lines; the About section would need PT text).
+document.documentElement.lang = "en-GB";
 renderProducts("en");
-if (start !== "en") setLang(start);
 
 // Contact form: sends to cismafree@gmail.com via FormSubmit
 const MSG_EN = {
@@ -495,5 +520,5 @@ form.addEventListener("submit", async (e) => {
   }
 });
 </script>
-</body>
-</html>
+
+</body></html>

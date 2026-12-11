@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CismaFree Privacy Notice</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="How CismaFree collects, uses and protects personal information on cismafree.com.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,9 +103,6 @@
   <div class="wrap">
     <a class="logo" href="https://cismafree.com" aria-label="CismaFree home">Cisma<b>Free</b></a>
     <a class="back" href="https://cismafree.com" data-i18n="back">Back to cismafree.com</a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="pt" aria-pressed="false">PT</button>
-    </div>
   </div>
 </header>
 
@@ -115,7 +111,7 @@
     <span class="label" data-i18n="eyebrow">Legal</span>
     <h1 data-i18n="h1">Privacy notice</h1>
     <p data-i18n="intro">This notice explains what personal information CismaFree collects through cismafree.com, why, and what your rights are. We keep it short and collect as little as we can.</p>
-    <div class="meta"><span data-i18n="updated">Last updated: 27 November 2026</span><span data-i18n="scope">Applies to cismafree.com only</span></div>
+    <div class="meta"><span data-i18n="updated">Last updated: 11 December 2026</span><span data-i18n="scope">Applies to cismafree.com only</span></div>
   </div>
 
   <div class="wrap body">
@@ -137,7 +133,7 @@
     <article>
       <section id="who">
         <h2 data-i18n="t1">Who we are</h2>
-        <p data-i18n="who_p">CismaFree is a small software studio run by a sole trader in England. For the information described here, CismaFree is the data controller under UK data protection law (the UK GDPR and the Data Protection Act 2018), and is registered with the Information Commissioner’s Office (ICO) under registration number ZC308832.</p>
+        <p data-i18n="who_p">CismaFree is the trading name of Wictor Leone Clemente Junior, a sole trader in England, and is a small software studio. For the information described here, CismaFree is the data controller under UK data protection law (the UK GDPR and the Data Protection Act 2018), and is registered with the Information Commissioner’s Office (ICO) under registration number ZC308832.</p>
         <div class="card">
           <address>CismaFree<br>121 High Street<br>Rushden<br>NN10 0NZ<br>United Kingdom</address>
           <p style="margin-top:0.6rem"><span data-i18n="email_l">Email:</span> <a href="mailto:cismafree@gmail.com">cismafree@gmail.com</a></p>
@@ -198,7 +194,7 @@
 
       <section id="storage">
         <h2 data-i18n="t7">Cookies and storage</h2>
-        <p data-i18n="storage_p">cismafree.com doesn’t set tracking cookies. It saves one small setting in your browser to remember whether you chose English or Portuguese. You can clear it at any time in your browser settings.</p>
+        <p data-i18n="storage_p">cismafree.com doesn’t set cookies or save anything in your browser.</p>
       </section>
 
       <section id="products">
@@ -285,11 +281,9 @@ function setLang(lang) {
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
-let start = "";
-try { start = localStorage.getItem("cf-lang") || ""; } catch (e) {}
-if (!start) { const b = (navigator.language || "en").slice(0, 2).toLowerCase(); start = T[b] ? b : "en"; }
+// Portuguese is switched off for now: English only. PT copy above is kept for later
+// (its storage_p and updated lines would need refreshing before switching it back on).
 renderProducts("en");
-if (start !== "en") setLang(start);
 </script>
 </body>
 </html>
