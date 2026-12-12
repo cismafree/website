@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CismaFree – Smoother operations for small businesses</title>
+<title>CismaFree – Find the gaps, fix them, see results fast</title>
 <meta name="description" content="CismaFree starts by understanding how a small business runs and where time and money slip away, then recommends the right fix and helps put it in place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,6 +132,36 @@
   .pull { font: italic 400 clamp(1.8rem, 3.6vw, 2.8rem)/1.15 "Newsreader", Georgia, serif; color: var(--ink); max-width: 26ch; }
   .pull b { font-weight: 400; color: var(--accent); }
 
+  /* Clients and kind words: built from the CLIENTS and QUOTES lists in the script */
+  .logos { list-style: none; padding: 0; margin-top: 2.2rem; display: flex; flex-wrap: wrap; gap: 2rem 3rem; }
+  .logos li { width: 200px; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; text-decoration: none; color: inherit; }
+  .badge { width: 160px; height: 160px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; padding: 24px; box-shadow: 0 0 0 1px var(--line), 0 10px 24px -14px rgba(18, 20, 23, 0.35); transition: box-shadow 0.15s, transform 0.15s; }
+  .badge img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+  .badge .word { font: 500 1.4rem/1.1 "Newsreader", Georgia, serif; color: #121417; }
+  a.item:hover .badge { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--accent), 0 14px 28px -14px rgba(18, 20, 23, 0.4); }
+  .cname { margin-top: 0.5rem; font-weight: 600; color: var(--ink); }
+  .kind { font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+  .visit { font-size: 0.9rem; font-weight: 500; color: var(--accent); }
+  a.item:hover .visit { text-decoration: underline; text-underline-offset: 4px; }
+  .proof { margin-top: 2.4rem; display: grid; gap: 3rem; }
+  .proof .logos, .proof .quotes { margin-top: 0; }
+  .proof .quotes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .stories { list-style: none; padding: 0; display: grid; gap: 3rem; }
+  .story { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 1.2rem 2.5rem; align-items: center; }
+  .story .badge { width: 120px; height: 120px; padding: 18px; }
+  .story .item { gap: 0.6rem; }
+  .story blockquote { margin: 0; max-width: 52ch; font: italic 400 clamp(1.2rem, 1.9vw, 1.5rem)/1.4 "Newsreader", Georgia, serif; color: var(--ink); text-wrap: pretty; }
+  .story blockquote::before { content: "\201C"; display: block; height: 1.5rem; font: 400 3.5rem/1 "Newsreader", Georgia, serif; color: var(--accent); }
+  @media (max-width: 720px) { .story { grid-template-columns: 1fr; justify-items: center; } .story blockquote { text-align: left; } }
+  .quotes { list-style: none; padding: 0; margin-top: 2.2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3rem; }
+  .quotes figure { margin: 0; border-top: 1px solid var(--line); padding-top: 1.4rem; }
+  .quotes blockquote { margin: 0; font: italic 400 clamp(1.3rem, 2.1vw, 1.6rem)/1.35 "Newsreader", Georgia, serif; color: var(--ink); }
+  .quotes blockquote::before { content: "\201C"; display: block; height: 1.6rem; font: 400 4rem/1 "Newsreader", Georgia, serif; color: var(--accent); }
+  .quotes figcaption { margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
+  .quotes figcaption b { display: block; color: var(--ink); font-weight: 600; }
+  @media (max-width: 720px) { .quotes { grid-template-columns: 1fr; } .logos { gap: 1.5rem 2rem; justify-content: center; } .logos li { width: 140px; } .badge { width: 132px; height: 132px; padding: 20px; } }
+
   /* Contact */
   .contact { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: start; }
   .contact .copy p { color: var(--muted); font-size: 1.08rem; max-width: 34ch; }
@@ -211,6 +241,7 @@
     <a class="logo" href="#top" aria-label="CismaFree home">Cisma<b>Free</b></a>
     <nav aria-label="Main">
       <a href="#how" data-i18n="nav_how">How it works</a>
+      <a href="#clients">Clients</a>
       <a href="#about">About</a>
       <a href="#products">Other products</a>
       <a href="#contact" data-i18n="nav_cta">Free check-up</a>
@@ -299,6 +330,23 @@
     </div>
   </section>
 
+  <section id="clients" aria-labelledby="clients-title">
+    <div class="wrap">
+      <div class="sec">
+        <span class="label">Clients</span>
+        <div>
+          <h2 id="clients-title">Our clients</h2>
+          <p class="sub">From getting found online to organising how the business runs day to day. We only name clients who’ve agreed to it; others prefer to stay private, but here’s what they say.</p>
+          <div class="proof">
+            <ul class="stories" id="client-stories" aria-label="What clients say"></ul>
+            <ul class="logos" id="client-logos"></ul>
+            <ul class="quotes" id="client-quotes" aria-label="More from clients"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="sec">
@@ -362,7 +410,7 @@
         <ul>
           <li><a href="#contact" data-i18n="nav_cta">Free check-up</a></li>
           <li><a href="mailto:cismafree@gmail.com">cismafree@gmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/wictorclemente/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/company/147096038/" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><address class="addr">121 High Street, Rushden, NN10 0NZ</address></li>
         </ul>
       </div>
@@ -471,6 +519,53 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
 document.documentElement.lang = "en-GB";
 renderProducts("en");
 
+/* ============================================================
+   CLIENTS and QUOTES: the one place to add a client or a quote.
+   Only add a client or quote once they have said yes.
+   - CLIENTS: name, logo file (leave logo "" to show the name as text),
+     url: their website (optional, opens in a new tab),
+     kind: a few words on the business (optional)
+   - QUOTES: text, who and business (both optional; leave "" to show the quote alone),
+     client: a name from CLIENTS to show that client's logo beside the quote
+   ============================================================ */
+const CLIENTS = [
+  { name: "amp&co", logo: "clients/ampco.png", url: "https://www.amp-co.uk/", kind: "New clients. New opportunities. More revenue." }
+];
+const QUOTES = [
+  { text: "Working with Wictor was really easy. He set up my LinkedIn and Google Business profile, helped me ask clients for reviews and showed me options to organise the business. Always helpful and flexible with my time.", who: "", business: "", client: "amp&co" },
+  { text: "He is approachable, always finding time to answer my questions. If he can’t contact me immediately, he will arrange a suitable time for us both.", who: "", business: "" }
+];
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function renderClients() {
+  const stories = document.getElementById("client-stories");
+  const logos = document.getElementById("client-logos");
+  const quotes = document.getElementById("client-quotes");
+  const byName = n => CLIENTS.find(c => c.name === n);
+  const paired = QUOTES.filter(q => q.client && byName(q.client));
+  const pairedNames = paired.map(q => q.client);
+  const soloClients = CLIENTS.filter(c => !pairedNames.includes(c.name));
+  const soloQuotes = QUOTES.filter(q => !(q.client && byName(q.client)));
+  document.getElementById("clients").hidden = !CLIENTS.length && !QUOTES.length;
+  stories.hidden = !paired.length;
+  logos.hidden = !soloClients.length;
+  quotes.hidden = !soloQuotes.length;
+  stories.innerHTML = paired.map(q => `<li class="story">${clientCell(byName(q.client), true)}<blockquote>${esc(q.text)}</blockquote></li>`).join("");
+  logos.innerHTML = soloClients.map(c => `<li>${clientCell(c)}</li>`).join("");
+  quotes.innerHTML = soloQuotes.map(q => `<li><figure><blockquote>${esc(q.text)}</blockquote>${(q.who || q.business)
+      ? `<figcaption>${q.who ? `<b>${esc(q.who)}</b>` : ""}${q.business ? esc(q.business) : ""}</figcaption>` : ""}</figure></li>`).join("");
+}
+function clientCell(c, compact) {
+    const badge = `<span class="badge">${c.logo
+      ? `<img src="${esc(c.logo)}" alt="${esc(c.name)} logo" loading="lazy">`
+      : `<span class="word">${esc(c.name)}</span>`}</span>`;
+    const text = compact ? "" : `<span class="cname">${esc(c.name)}</span>${c.kind ? `<span class="kind">${esc(c.kind)}</span>` : ""}`;
+    return c.url
+      ? `<a class="item" href="${esc(c.url)}" target="_blank" rel="noopener">${badge}${text}<span class="visit">Visit website ↗</span></a>`
+      : `<div class="item">${badge}${text}</div>`;
+}
+renderClients();
+
 // Contact form: sends to cismafree@gmail.com via FormSubmit
 const MSG_EN = {
   msg_sending: "Sending...",
@@ -520,5 +615,5 @@ form.addEventListener("submit", async (e) => {
   }
 });
 </script>
-
-</body></html>
+</body>
+</html>
